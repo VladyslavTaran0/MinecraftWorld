@@ -6,7 +6,69 @@
     <link rel="stylesheet" href="style.css">
     <title>Minecraft World</title>
 </head>
+<script>
+let currentSlide = 0;
+
+function moveSlide(direction) {
+  const slides = document.querySelector('.slides');
+  const total = slides.children.length;
+
+  currentSlide = (currentSlide + direction + total) % total;
+
+  slides.style.transform =
+    `translateX(-${currentSlide * 100}%)`;
+}
+</script>
 <body>
+    <nav>
+        <div class="logo">MINECRAFT WORLD</div>
+        <div>
+            <a href="#world">Їбать ти молодець</a>
+            <a href="#places">Локации</a>
+    </nav>
+    <header class="hero">
+        <div class="sun"></div>
+        <div class="hero-content">
+            <div class="eyebrow">Ласкаво просимо у світ</div>
+            <h1>MINECRAFT<br>WORLD</h1>
+            <p>Світ Minecraft, де кубічні гори зустрічаються з японськими садами, червоними ліхтарями та нескінченним цвітінням сакури.</p>
+            <a class="btn" href="#places">Дослідити світ ↓</a>
+        </div>
+        <div class="scene" id="world"></div>
+    </header>
+
+    <section style="padding-top:95px">
+        <div class="section-tag">Їбать ти молодець</div>
+        <h2>ТІПА НЕВЇБЕНІ КАДРИ</h2>
+        <div class="slider">
+            <div class="slides">
+                <img src="img/img_1.png" alt="Долина сакуры">
+                <img src="img/img_2.png" alt="Японский храм">
+                <img src="img/img_3.png" alt="Бамбуковый лес">
+            </div>
+
+            <button class="prev" onclick="moveSlide(-1)">❮</button>
+            <button class="next" onclick="moveSlide(1)">❯</button>
+        </div>
+    </section>
+
+    <section id="places" style="padding-top:10px">
+        <div class="section-tag">Місця цього світу</div>
+        <h2>ВІДКРИЙ НОВІ МІСЦЯ</h2>
+        <div class="cards">
+        <article class="card"><div class="art" style="background-image: url('img/img_1.png');"></div><div class="card-body"><h3>Міша хуй</h3><p>Рожеві дерева, тихі струмки та затишні будиночки серед квітучих садів.</p></div></article>
+        <article class="card"><div class="art" style="background-image: url('img/img_1.png');"></div><div class="card-body"><h3>Міша хуй</h3><p>Рожеві дерева, тихі струмки та затишні будиночки серед квітучих садів.</p></div></article>
+        <article class="card"><div class="art" style="background-image: url('img/img_1.png');"></div><div class="card-body"><h3>Міша хуй</h3><p>Рожеві дерева, тихі струмки та затишні будиночки серед квітучих садів.</p></div></article>
+        <article class="card"><div class="art" style="background-image: url('img/img_1.png');"></div><div class="card-body"><h3>Міша хуй</h3><p>Рожеві дерева, тихі струмки та затишні будиночки серед квітучих садів.</p></div></article>
+        <article class="card"><div class="art" style="background-image: url('img/img_1.png');"></div><div class="card-body"><h3>Міша хуй</h3><p>Рожеві дерева, тихі струмки та затишні будиночки серед квітучих садів.</p></div></article>
+            
+        </div>
+    </section>
     
+    <div class="quote">
+        <p>Маленький світ —<br> велика пригода.</p>
+        <small>MINECRAFT WORLD</small>
+    </div>
+    <footer>Зроблено з любов'ю до кубічних світів <span>✿</span><br>Фанатський концепт-сайт. Міша заїбав з лампами біля дороги.</footer>
 </body>
 </html>
